@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Databases and private lead data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+
+# Logs and editor files
+*.log
+.vscode/REFACTOR_NOTES.md

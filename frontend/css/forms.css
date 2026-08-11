@@ -1,0 +1,162 @@
+/* Lead form dialog */
+
+dialog {
+    width: min(760px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #141e30, #0d1524);
+    color: var(--text);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+    background: rgba(2, 5, 12, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+#lead-form {
+    padding: 28px;
+}
+
+.form-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    letter-spacing: -0.025em;
+}
+
+.close-button {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    background: rgba(23, 34, 53, 0.82);
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    transition: color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.close-button:hover {
+    color: white;
+    background: var(--surface-hover);
+    transform: rotate(6deg);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-grid label {
+    display: grid;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-soft);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    body {
+        padding: 24px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .filters input,
+    .filters select {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px;
+    }
+
+    .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        min-height: 112px;
+        padding: 18px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .leads-section {
+        padding: 18px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .app-header .primary-button {
+        width: 100%;
+    }
+
+    .form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

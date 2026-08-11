@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RawCraft AI Agent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" type="module"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">RawCraft Studio</p>
+            <h1>AI Lead Agent</h1>
+            <p class="subtitle">
+                Manage potential clients and track your outreach progress.
+            </p>
+        </div>
+
+        <div class="header-actions">
+        <button
+            id="import-leads-button"
+            class="secondary-button"
+            type="button"
+        >
+            Import Leads
+        </button>
+
+    <input
+        id="lead-import-input"
+        type="file"
+        accept=".csv,.xlsx"
+        hidden
+    >
+
+    <button
+        id="open-lead-form"
+        class="primary-button"
+        type="button"
+    >
+        + Add Lead
+    </button>
+</div>
+
+    </header>
+
+    <main class="dashboard">
+        <section class="stats-grid" aria-label="Lead statistics">
+            <article class="stat-card">
+                <span>Total Leads</span>
+                <strong id="total-leads">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>New</span>
+                <strong id="new-leads">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Contacted</span>
+                <strong id="contacted-leads">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Replied</span>
+                <strong id="replied-leads">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Interested</span>
+                <strong id="interested-leads">0</strong>
+            </article>
+        </section>
+
+        <section class="leads-section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Lead pipeline</p>
+                    <h2>Businesses</h2>
+                </div>
+
+                <div class="filters">
+                    <input
+                        id="search-input"
+                        type="search"
+                        placeholder="Search businesses..."
+                        aria-label="Search businesses"
+                    >
+
+                    <select id="status-filter" aria-label="Filter by status">
+                        <option value="All">All statuses</option>
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Replied">Replied</option>
+                        <option value="Interested">Interested</option>
+                        <option value="Not Interested">Not Interested</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="message" class="message" hidden></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Business</th>
+                            <th>Category</th>
+                            <th>Contact</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leads-table-body">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Loading leads...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="lead-dialog">
+        <form id="lead-form">
+            <div class="form-header">
+
+                <div>
+                    <p class="eyebrow">Lead details</p>
+                    <h2 id="form-title">Add New Lead</h2>
+                </div>
+
+                <button
+                    id="close-lead-form"
+                    class="close-button"
+                    type="button"
+                    aria-label="Close form"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <input id="lead-id" type="hidden">
+
+            <div class="form-grid">
+                <label>
+                    Business name *
+                    <input id="business-name" type="text" required>
+                </label>
+
+                <label>
+                    Category
+                    <input id="category" type="text">
+                </label>
+
+                <label>
+                    Phone
+                    <input id="phone" type="tel">
+                </label>
+
+                <label>
+                    Email
+                    <input id="email" type="email">
+                </label>
+
+                <label>
+                    Website
+                    <input
+                        id="website"
+                        type="url"
+                        placeholder="https://example.com"
+                    >
+                </label>
+
+                <label>
+                    Location
+                    <input id="location" type="text">
+                </label>
+
+                <label>
+                    Status
+                    <select id="lead-status">
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Replied">Replied</option>
+                        <option value="Interested">Interested</option>
+                        <option value="Not Interested">Not Interested</option>
+                    </select>
+                </label>
+
+                <label class="full-width">
+                    Notes
+                    <textarea id="notes" rows="4"></textarea>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button id="cancel-button" type="button" class="secondary-button">
+                    Cancel
+                </button>
+
+                <button id="save-button" type="submit" class="primary-button">
+                    Save Lead
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="lead-import-dialog" class="import-dialog">
+    <div class="import-dialog-content">
+        <div class="form-header">
+            <div>
+                <p class="eyebrow">Spreadsheet preview</p>
+                <h2>Import Leads</h2>
+                <p id="import-filename" class="import-filename"></p>
+            </div>
+
+            <button
+                id="close-import-dialog"
+                class="close-button"
+                type="button"
+                aria-label="Close import preview"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="import-summary">
+            <div class="import-summary-card">
+                <span>Total rows</span>
+                <strong id="import-total-count">0</strong>
+            </div>
+
+            <div class="import-summary-card valid">
+                <span>Valid</span>
+                <strong id="import-valid-count">0</strong>
+            </div>
+
+            <div class="import-summary-card invalid">
+                <span>Invalid</span>
+                <strong id="import-invalid-count">0</strong>
+            </div>
+
+            <div class="import-summary-card duplicate">
+                <span>Duplicates</span>
+                <strong id="import-duplicate-count">0</strong>
+            </div>
+        </div>
+
+        <section class="import-section">
+            <h3>Valid leads</h3>
+
+            <div class="import-table-wrapper">
+                <table class="import-table">
+                    <thead>
+                        <tr>
+                            <th>Row</th>
+                            <th>Business</th>
+                            <th>Category</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="import-valid-rows"></tbody>
+                </table>
+            </div>
+
+            <p id="no-valid-leads" class="import-empty" hidden>
+                No valid leads were found.
+            </p>
+        </section>
+
+        <section id="invalid-import-section" class="import-section" hidden>
+            <h3>Invalid rows</h3>
+            <div id="import-invalid-rows" class="import-issues"></div>
+        </section>
+
+        <section id="duplicate-import-section" class="import-section" hidden>
+            <h3>Duplicate rows</h3>
+            <div id="import-duplicate-rows" class="import-issues"></div>
+        </section>
+
+        <div class="form-actions">
+            <button
+                id="cancel-import-button"
+                type="button"
+                class="secondary-button"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirm-import-button"
+                type="button"
+                class="primary-button"
+            >
+                Import Valid Leads
+            </button>
+        </div>
+    </div>
+    </dialog>
+
+    <dialog id="ai-dialog">
+    <div class="ai-dialog-content">
+        <div class="form-header">
+            <div>
+                <p class="eyebrow">Local AI assistant</p>
+                <h2>Generate Outreach Message</h2>
+                <p id="ai-business-name" class="dialog-subtitle"></p>
+            </div>
+
+            <button
+                id="close-ai-dialog"
+                class="close-button"
+                type="button"
+                aria-label="Close AI message generator"
+            >
+                &times;
+            </button>
+        </div>
+
+        <input id="ai-lead-id" type="hidden">
+
+        <label class="ai-language-field">
+            Message language
+
+            <select id="ai-language">
+                <option value="English">English</option>
+                <option value="German">German</option>
+                <option value="Indonesian">Indonesian</option>
+            </select>
+        </label>
+
+        <div class="form-group">
+            <label for="ai-message-type">Message type</label>
+
+            <select id="ai-message-type">
+                <option value="Initial">Initial outreach</option>
+                <option value="Follow-up">Follow-up message</option>
+            </select>
+        </div>
+
+        <button
+            id="generate-ai-message"
+            class="primary-button"
+            type="button"
+        >
+            Generate Message
+        </button>
+
+        <div id="ai-result-section" class="ai-result-section" hidden>
+            <label for="ai-message">Generated message</label>
+
+            <textarea
+                id="ai-message"
+                rows="10"
+                placeholder="Your generated message will appear here..."
+            ></textarea>
+
+            <div class="form-actions">
+                <button
+                    id="regenerate-ai-message"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Regenerate
+                </button>
+
+                <button
+                    id="copy-ai-message"
+                    class="primary-button"
+                    type="button"
+                >
+                    Copy Message
+                </button>
+
+                <button
+                    id="send-whatsapp-message"
+                    class="whatsapp-button"
+                    type="button"
+                >
+                    Send via WhatsApp
+                </button>
+
+                <button
+                    id="send-email-message"
+                    class="email-button"
+                    type="button"
+                >
+                    Send via Email
+                </button>
+                
+            </div>
+        </div>
+
+        <div id="ai-error" class="message error" hidden></div>
+    </div>
+    </dialog>
+
+
+    <dialog id="history-dialog">
+        <div class="history-dialog-content">
+            <div class="form-header">
+                <div>
+                    <p class="eyebrow">Outreach records</p>
+                    <h2>Message History</h2>
+                    <p id="history-business-name" class="dialog-subtitle"></p>
+                </div>
+
+                <button
+                    id="close-history-dialog"
+                    class="close-button"
+                    type="button"
+                    aria-label="Close message history"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div id="history-loading" class="empty-state" hidden>
+                Loading message history...
+            </div>
+
+            <div id="history-empty" class="empty-state" hidden>
+                No messages have been generated for this lead yet.
+            </div>
+
+            <div id="history-error" class="message error" hidden></div>
+
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </dialog>
+
+    <dialog id="details-dialog">
+        <div class="details-dialog-content">
+            <div class="form-header">
+                <div>
+                    <p class="eyebrow">Lead overview</p>
+                    <h2 id="details-business-name">Business Details</h2>
+                    <p id="details-category" class="dialog-subtitle"></p>
+                </div>
+
+                <button
+                    id="close-details-dialog"
+                    class="close-button"
+                    type="button"
+                    aria-label="Close lead details"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span>Status</span>
+                    <strong id="details-status">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Phone</span>
+                    <a id="details-phone" href="#">—</a>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email</span>
+                    <a id="details-email" href="#">—</a>
+                </div>
+
+                <div class="detail-item">
+                    <span>Website</span>
+                    <a
+                        id="details-website"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        —
+                    </a>
+                </div>
+
+                <div class="detail-item full-width">
+                    <span>Location</span>
+                    <p id="details-location">—</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <span>Notes</span>
+                    <p id="details-notes">No notes provided.</p>
+                </div>
+            </div>
+
+            <div class="details-actions">
+                <button
+                    id="details-generate-message"
+                    class="primary-button"
+                    type="button"
+                >
+                    Generate Message
+                </button>
+
+                <button
+                    id="details-view-history"
+                    class="secondary-button"
+                    type="button"
+                >
+                    View History
+                </button>
+
+                <button
+                    id="details-edit-lead"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Edit Lead
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+</body>
+</html>

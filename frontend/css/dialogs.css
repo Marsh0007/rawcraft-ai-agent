@@ -1,0 +1,339 @@
+/* AI message generator */
+
+.ai-button {
+    color: #ddd6fe;
+    background: var(--primary-soft);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.ai-button:hover {
+    color: white;
+    background: rgba(139, 92, 246, 0.25);
+    border-color: var(--primary);
+}
+
+.ai-dialog-content {
+    padding: 30px;
+}
+
+.dialog-subtitle {
+    margin-top: 8px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.ai-language-field {
+    max-width: 260px;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ai-result-section {
+    margin-top: 24px;
+    padding: 20px;
+    background: rgba(7, 11, 20, 0.34);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-medium);
+}
+
+.ai-result-section > label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#ai-message {
+    min-height: 220px;
+    line-height: 1.7;
+}
+
+#ai-error {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
+/* Outreach history */
+
+.history-button {
+    color: #bfdbfe;
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.history-button:hover {
+    color: white;
+    background: rgba(59, 130, 246, 0.24);
+    border-color: #3b82f6;
+}
+
+.history-dialog-content {
+    padding: 30px;
+}
+
+.history-list {
+    display: grid;
+    gap: 18px;
+}
+
+.history-card {
+    padding: 20px;
+    background: rgba(23, 34, 53, 0.72);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-medium);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.history-card:hover {
+    border-color: rgba(155, 109, 255, 0.28);
+    transform: translateY(-1px);
+}
+
+.history-card-header {
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.history-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.history-meta-badge {
+    padding: 5px 9px;
+    color: #ddd6fe;
+    background: rgba(155, 109, 255, 0.12);
+    border: 1px solid rgba(155, 109, 255, 0.16);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-date {
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.history-message {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.history-card-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.history-card-actions label {
+    display: grid;
+    gap: 7px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.history-status-select {
+    min-width: 140px;
+    padding: 9px 12px;
+}
+
+@media (max-width: 600px) {
+    .history-card-header {
+        flex-direction: column;
+    }
+
+    .history-date {
+        white-space: normal;
+    }
+}
+
+/* Lead details */
+
+.details-button {
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+.details-button:hover {
+    color: white;
+    background: rgba(34, 197, 94, 0.24);
+    border-color: #22c55e;
+}
+
+.details-dialog-content {
+    padding: 30px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.detail-item {
+    min-width: 0;
+    padding: 18px;
+    background: rgba(23, 34, 53, 0.66);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-medium);
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.detail-item strong,
+.detail-item p,
+.detail-item a {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.detail-item a {
+    text-decoration: none;
+}
+
+.detail-item a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.detail-item a[aria-disabled="true"] {
+    color: var(--text-muted);
+    pointer-events: none;
+    text-decoration: none;
+}
+
+#details-notes {
+    white-space: pre-wrap;
+}
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-soft);
+}
+
+@media (max-width: 650px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item.full-width {
+        grid-column: auto;
+    }
+
+    .details-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .details-actions button {
+        width: 100%;
+    }
+
+    .history-card-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .history-card-actions label,
+    .history-card-actions button {
+        width: 100%;
+    }
+}
+
+.whatsapp-button,
+.email-button {
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.whatsapp-button {
+    background: #16a34a;
+    border-color: #22c55e;
+}
+
+.whatsapp-button:hover {
+    background: #15803d;
+}
+
+.email-button {
+    background: #2563eb;
+    border-color: #3b82f6;
+}
+
+.email-button:hover {
+    background: #1d4ed8;
+}
+
+.history-channel-badge {
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.4);
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.history-sent-info {
+    margin: 12px 0;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.history-sent-info strong {
+    color: #86efac;
+}
+
+.history-not-sent {
+    color: #94a3b8;
+    font-style: italic;
+}
